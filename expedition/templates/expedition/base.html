@@ -1,0 +1,98 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" class="theme-{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }} | {{ site_tagline }}{% endblock %}</title>
+  <meta name="description" content="Integrated polar expedition logistics and asset management built with Django.">
+  <link rel="stylesheet" href="{% static 'expedition/css/style.css' %}">
+</head>
+<body>
+  <!-- Unit VI: cookie-based light/dark preference -->
+  <form method="post" action="{% url 'expedition:set_theme' %}" id="theme-form">{% csrf_token %}
+    <input type="hidden" name="theme" value="{% if theme == 'dark' %}light{% else %}dark{% endif %}">
+  </form>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'expedition:home' %}">
+        <span class="brand-mark">❄</span>
+        <span class="brand-text">{{ site_name }}<small>POLAR LOGISTICS</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'expedition:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'expedition:service_list' %}">Services</a>
+        <a href="{% url 'expedition:expedition_list' %}">Expeditions</a>
+        <a href="{% url 'expedition:asset_list' %}">Assets</a>
+        <a href="{% url 'expedition:cargo_list' %}">Cargo</a>
+        <a href="{% url 'expedition:personnel_list' %}">Crew</a>
+        <a href="{% url 'expedition:basecamp_list' %}">Bases</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-link" href="{% url 'expedition:search' %}" title="Search">⌕</a>
+        <button class="icon-link" type="submit" form="theme-form" title="Toggle theme">
+          {% if theme == 'dark' %}☀{% else %}☾{% endif %}
+        </button>
+        {% if user.is_authenticated %}
+          <a class="btn btn-small btn-outline" href="{% url 'expedition:dashboard' %}">{{ user.first_name|default:user.username }}</a>
+          <a class="btn btn-small btn-ghost" href="{% url 'expedition:logout' %}">Log out</a>
+        {% else %}
+          <a class="btn btn-small btn-outline" href="{% url 'expedition:login' %}">Log in</a>
+          <a class="btn btn-small btn-primary" href="{% url 'expedition:register' %}">Join us</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container message-stack">
+      {% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="{% url 'expedition:home' %}">
+          <span class="brand-mark">❄</span>
+          <span class="brand-text">{{ site_name }}<small>POLAR LOGISTICS</small></span>
+        </a>
+        <p>Integrated planning, transport and asset control for expeditions in the harshest places on earth.</p>
+      </div>
+      <div>
+        <h4>Operations</h4>
+        <ul>
+          <li><a href="{% url 'expedition:expedition_list' %}">Expeditions</a></li>
+          <li><a href="{% url 'expedition:asset_list' %}">Asset register</a></li>
+          <li><a href="{% url 'expedition:cargo_list' %}">Cargo tracking</a></li>
+          <li><a href="{% url 'expedition:basecamp_list' %}">Base camps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="{% url 'expedition:service_list' %}">Our services</a></li>
+          <li><a href="{% url 'expedition:personnel_list' %}">Field crew</a></li>
+          <li><a href="{% url 'expedition:contact' %}">Contact us</a></li>
+          <li><a href="{% url 'expedition:dashboard' %}">Control room</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay in touch</h4>
+        <p>ops@northstar.example<br>+47 22 00 19 80</p>
+        <p class="muted">Svalbard · Antarctica · Arctic Canada</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ current_year }} {{ site_name }}. Built with Django.</span>
+      <span class="muted">Syllabus units I–VI · Views · Templates · Forms · Models · Auth</span>
+    </div>
+  </footer>
+</body>
+</html>

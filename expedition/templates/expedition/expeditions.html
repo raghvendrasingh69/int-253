@@ -1,0 +1,63 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Expeditions | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Mission control</span>
+    <h1>Expeditions</h1>
+    <p class="lead">{{ total }} mission record(s). Search by name, code or destination — the form uses HTTP GET.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form method="get" class="filter-bar">
+      {{ form.q }}
+      {{ form.status }}
+      <button type="submit" class="btn btn-primary btn-small">Filter</button>
+      <a href="{% url 'expedition:expedition_list' %}" class="btn btn-ghost btn-small">Reset</a>
+      {% if perms.expedition.add_expedition %}
+        <a href="{% url 'expedition:expedition_create' %}" class="btn btn-outline btn-small ml-auto">+ New expedition</a>
+      {% endif %}
+    </form>
+
+    {% if query or status_filter %}
+      <p class="filter-note">Showing results for
+        {% if query %}<strong>“{{ query }}”</strong>{% endif %}
+        {% if status_filter %}with status <strong>{{ status_filter }}</strong>{% endif %}.</p>
+    {% endif %}
+
+    <div class="grid grid-3 mission-list">
+      {% for expedition in expeditions %}
+        <article class="mission-card mission-card-lg">
+          <div class="mission-top">
+            <span class="badge badge-{{ expedition.status|lower }}">{{ expedition.get_status_display }}</span>
+            <span class="mono">{{ expedition.code }}</span>
+          </div>
+          <h3><a href="{{ expedition.get_absolute_url }}">{{ expedition.name }}</a></h3>
+          <p class="muted">Destination: {{ expedition.destination }}</p>
+          <dl class="mini-dl">
+            <div><dt>Base</dt><dd>{{ expedition.base_camp.name }}</dd></div>
+            <div><dt>Leader</dt><dd>{{ expedition.leader|default:"Unassigned" }}</dd></div>
+            <div><dt>Dates</dt><dd>{{ expedition.start_date }} → {{ expedition.end_date }}</dd></div>
+            <div><dt>Duration</dt><dd>{{ expedition.duration_days }} days</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a class="text-link" href="{{ expedition.get_absolute_url }}">Open mission →</a>
+            {% if perms.expedition.change_expedition %}
+              <a class="text-link" href="{% url 'expedition:expedition_update' expedition.pk %}">Edit</a>
+            {% endif %}
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <h3>No expeditions found</h3>
+          <p>Try another search term or create a new mission.</p>
+        </div>
+      {% endfor %}
+    </div>
+    {% include 'expedition/includes/_pagination.html' %}
+  </div>
+</section>
+{% endblock %}

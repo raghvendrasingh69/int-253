@@ -1,0 +1,22 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Log in | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <form method="post" class="auth-card" novalidate>
+    {% csrf_token %}
+    <span class="eyebrow">Member access</span>
+    <h1>Log in</h1>
+    <p class="muted">Use a demo account created by <code>seed_demo_data</code>, e.g. <strong>manager / Polar@2026</strong>.</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    {% for field in form %}
+      <div class="form-row {% if field.errors %}has-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    <button class="btn btn-primary btn-block" type="submit">Log in →</button>
+    <p class="auth-foot">New here? <a href="{% url 'expedition:register' %}">Create an account</a></p>
+  </form>
+</section>
+{% endblock %}

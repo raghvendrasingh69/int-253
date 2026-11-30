@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Polar convoy crossing an ice shelf">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E4DBD0"/>
+      <stop offset="0.6" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4DBD0"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4DBD0"/>
+    </linearGradient>
+    <linearGradient id="mount" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20486A"/>
+      <stop offset="1" stop-color="#E4DBD0"/>
+    </linearGradient>
+    <linearGradient id="truck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A8FB98"/>
+      <stop offset="1" stop-color="#20486A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="972" cy="150" r="66" fill="#A8FB98" opacity="0.75"/>
+  <circle cx="972" cy="150" r="92" fill="#A8FB98" opacity="0.2"/>
+
+  <!-- distant peaks -->
+  <path d="M0 430 L150 260 L245 350 L365 190 L520 400 L640 300 L760 430 L900 250 L1040 390 L1200 270 L1200 800 L0 800 Z" fill="url(#mount)"/>
+  <path d="M365 190 L420 268 L365 252 L330 286 Z M900 250 L950 320 L900 305 L868 330 Z M150 260 L195 325 L150 310 L122 338 Z" fill="#FFFFFF" opacity="0.92"/>
+
+  <!-- ice shelf -->
+  <path d="M0 470 C260 430 430 520 640 478 C840 438 1000 510 1200 466 L1200 800 L0 800 Z" fill="url(#ice)"/>
+  <path d="M0 540 C250 510 420 585 660 545 C880 508 1030 570 1200 530" fill="none" stroke="#20486A" stroke-width="3" opacity="0.35"/>
+  <path d="M0 630 C260 600 470 670 700 625 C900 585 1040 650 1200 615" fill="none" stroke="#20486A" stroke-width="3" opacity="0.25"/>
+
+  <!-- route -->
+  <path d="M60 700 C300 620 470 690 650 610 C820 535 990 600 1150 520" fill="none" stroke="#062B4F" stroke-width="6" stroke-linecap="round" stroke-dasharray="20 22" opacity="0.8"/>
+  <circle cx="1150" cy="520" r="16" fill="#062B4F"/>
+  <circle cx="1150" cy="520" r="6" fill="#A8FB98"/>
+
+  <!-- tracked hauler -->
+  <g transform="translate(380 545)">
+    <ellipse cx="180" cy="146" rx="182" ry="20" fill="#062B4F" opacity="0.25"/>
+    <rect x="18" y="78" width="300" height="52" rx="14" fill="url(#truck)"/>
+    <rect x="48" y="32" width="118" height="52" rx="12" fill="#062B4F"/>
+    <rect x="62" y="42" width="44" height="30" rx="6" fill="#E4DBD0"/>
+    <rect x="112" y="42" width="44" height="30" rx="6" fill="#E4DBD0"/>
+    <rect x="170" y="52" width="132" height="30" rx="6" fill="#A8FB98"/>
+    <path d="M18 118 H318" stroke="#062B4F" stroke-width="4"/>
+    <g fill="#062B4F">
+      <circle cx="70" cy="132" r="22"/><circle cx="120" cy="132" r="22"/><circle cx="170" cy="132" r="22"/><circle cx="220" cy="132" r="22"/><circle cx="270" cy="132" r="22"/>
+    </g>
+    <g fill="#E4DBD0">
+      <circle cx="70" cy="132" r="8"/><circle cx="120" cy="132" r="8"/><circle cx="170" cy="132" r="8"/><circle cx="220" cy="132" r="8"/><circle cx="270" cy="132" r="8"/>
+    </g>
+    <rect x="286" y="90" width="22" height="18" rx="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- survey flag and marker -->
+  <g transform="translate(1050 430)">
+    <line x1="0" y1="0" x2="0" y2="92" stroke="#062B4F" stroke-width="6"/>
+    <path d="M0 4 L64 20 L0 38 Z" fill="#A8FB98"/>
+    <circle cx="0" cy="96" r="16" fill="#062B4F" opacity="0.18"/>
+  </g>
+
+  <!-- snow specks -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="110" cy="110" r="4"/><circle cx="215" cy="180" r="3"/><circle cx="330" cy="95" r="5"/>
+    <circle cx="520" cy="135" r="3"/><circle cx="640" cy="90" r="4"/><circle cx="760" cy="170" r="3"/>
+    <circle cx="860" cy="80" r="4"/><circle cx="1090" cy="230" r="4"/><circle cx="1150" cy="120" r="3"/>
+  </g>
+</svg>

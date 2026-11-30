@@ -1,0 +1,43 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Control room | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Private area</span>
+    <h1>Welcome back, {{ user.first_name|default:user.username }} 👋</h1>
+    <p class="lead">Your mission control room. This page is protected with <code>@login_required</code>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-4 fact-grid">
+      <div class="fact"><span>Session visits</span><strong>{{ session_visits }}</strong></div>
+      <div class="fact"><span>Last visit</span><strong>{{ last_visit }}</strong></div>
+      <div class="fact"><span>Last search</span><strong>{{ last_search }}</strong></div>
+      <div class="fact"><span>Browser cookie</span><strong>{{ browser_visits }}</strong></div>
+    </div>
+
+    <h2 class="mt-5">Missions you lead</h2>
+    <ul class="list-card">
+      {% for expedition in my_expeditions %}
+        <li><a href="{{ expedition.get_absolute_url }}">{{ expedition.name }}</a><span class="mono">{{ expedition.code }}</span><span class="badge badge-{{ expedition.status|lower }}">{{ expedition.get_status_display }}</span></li>
+      {% empty %}<li class="muted">You are not assigned as a mission leader yet.</li>{% endfor %}
+    </ul>
+
+    <div class="grid grid-2 mt-5">
+      <div>
+        <h2>Assets in your care</h2>
+        <ul class="list-card">
+          {% for asset in my_assets %}<li><a href="{{ asset.get_absolute_url }}">{{ asset.name }}</a><span class="mono">{{ asset.tag }}</span></li>{% empty %}<li class="muted">No assets assigned to you.</li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Recent cargo</h2>
+        <ul class="list-card">
+          {% for item in my_cargo %}<li><a href="{{ item.get_absolute_url }}">{{ item.description }}</a><span class="mono">{{ item.reference }}</span></li>{% empty %}<li class="muted">No cargo on your missions.</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

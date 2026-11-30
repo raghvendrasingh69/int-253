@@ -1,0 +1,41 @@
+{% extends 'expedition/base.html' %}
+{% block title %}{{ base.name }} | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero hero-detail">
+  <div class="container">
+    <a class="text-link" href="{% url 'expedition:basecamp_list' %}">← All base camps</a>
+    <div class="detail-heading">
+      <div>
+        <span class="mono eyebrow">{{ base.code }}</span>
+        <h1>{{ base.name }}</h1>
+        <p class="lead">{{ base.region }} · {{ base.latitude }}, {{ base.longitude }}</p>
+      </div>
+      <span class="badge badge-large badge-{{ base.status|lower }}">{{ base.get_status_display }}</span>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container detail-columns">
+    <div>
+      <h2>Missions from this base</h2>
+      <ul class="list-card">
+        {% for expedition in expeditions %}
+          <li><a href="{{ expedition.get_absolute_url }}">{{ expedition.name }}</a><span class="mono">{{ expedition.code }}</span><span class="badge badge-{{ expedition.status|lower }}">{{ expedition.get_status_display }}</span></li>
+        {% empty %}<li class="muted">No missions scheduled.</li>{% endfor %}
+      </ul>
+      <h2 class="mt-5">Crew on site</h2>
+      <div class="grid grid-3">
+        {% for member in people %}<div class="crew-card"><strong>{{ member.full_name }}</strong><span>{{ member.get_role_display }}</span></div>{% empty %}<p class="muted">No crew assigned.</p>{% endfor %}
+      </div>
+    </div>
+    <div>
+      <h2>Assets at {{ base.code }}</h2>
+      <ul class="list-card">
+        {% for asset in assets %}
+          <li><a class="mono" href="{{ asset.get_absolute_url }}">{{ asset.tag }}</a><span>{{ asset.name }}</span><span class="badge badge-{{ asset.status|lower }}">{{ asset.get_status_display }}</span></li>
+        {% empty %}<li class="muted">No assets stored here.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

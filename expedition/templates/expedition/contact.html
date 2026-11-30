@@ -1,0 +1,36 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Contact | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Dispatch desk</span>
+    <h1>Contact our team</h1>
+    <p class="lead">Tell us what you need moved and when. We reply within one working day.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    {% if flash %}<div class="alert alert-success">{{ flash }}</div>{% endif %}
+    <div class="grid grid-2 contact-grid">
+      <form method="post" class="card-form" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-row {% if field.errors %}has-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+      <div class="callout">
+        <h3>Operations centre</h3>
+        <p>Email: ops@northstar.example<br>Phone: +47 22 00 19 80</p>
+        <p>Hours: 08:00 – 18:00 UTC, Monday to Friday. Emergency dispatch is available 24/7 for active missions.</p>
+        <h3 class="mt-4">Offices</h3>
+        <p>Svalbard · McMurdo Station · Alert, Canada</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

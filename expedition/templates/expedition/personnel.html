@@ -1,0 +1,40 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Field crew | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Our people</span>
+    <h1>Field crew</h1>
+    <p class="lead">Certified specialists who keep every mission supplied, safe and on schedule.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form method="get" class="filter-bar">
+      <select name="role" class="form-control">
+        <option value="">All roles</option>
+        {% for value, label in roles %}
+          <option value="{{ value }}" {% if role_filter == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-primary btn-small" type="submit">Filter</button>
+      <a href="{% url 'expedition:personnel_list' %}" class="btn btn-ghost btn-small">Reset</a>
+    </form>
+    <div class="grid grid-4">
+      {% for member in people %}
+        <article class="crew-card crew-card-lg">
+          <div class="avatar">{{ member.full_name|slice:":1" }}</div>
+          <h3>{{ member.full_name }}</h3>
+          <span class="badge badge-info">{{ member.get_role_display }}</span>
+          <dl class="mini-dl">
+            <div><dt>Mission</dt><dd>{{ member.expedition.code|default:"—" }}</dd></div>
+            <div><dt>Base</dt><dd>{{ member.base_camp.code|default:"—" }}</dd></div>
+            <div><dt>Joined</dt><dd>{{ member.joined_on }}</dd></div>
+          </dl>
+          {% if member.email %}<a class="text-link" href="mailto:{{ member.email }}">{{ member.email }}</a>{% endif %}
+        </article>
+      {% empty %}<p class="muted">No crew members for this role.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

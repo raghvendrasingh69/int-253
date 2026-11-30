@@ -1,0 +1,36 @@
+{% extends 'expedition/base.html' %}
+{% block title %}{{ service.name }} | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container hero-split">
+    <div>
+      <a class="text-link" href="{% url 'expedition:service_list' %}">← All services</a>
+      <span class="eyebrow mt-3 d-block">NORTHSTAR capability</span>
+      <h1>{{ service.name }}</h1>
+      <p class="lead">{{ service.tagline }}</p>
+    </div>
+    <div class="service-icon service-icon-large icon-{{ service.icon }}"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="prose">
+      <h2>How it works</h2>
+      <p>{{ service.description }}</p>
+      <p>Every service is recorded in the same system that tracks expeditions, cargo and equipment. That means a dispatch decision can be made with a complete picture of what is available at each base.</p>
+      <ul>
+        <li>Planned against the mission timetable and weather window.</li>
+        <li>Executed by certified field crews with tagged equipment.</li>
+        <li>Reported back into the asset register the same day.</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h3>Ready to plan?</h3>
+      <p>Send your route and dates to our dispatch desk.</p>
+      <a href="{% url 'expedition:contact' %}" class="btn btn-primary">Talk to dispatch →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

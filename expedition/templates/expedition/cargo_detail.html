@@ -1,0 +1,37 @@
+{% extends 'expedition/base.html' %}
+{% block title %}{{ cargo.reference }} | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero hero-detail">
+  <div class="container">
+    <a class="text-link" href="{% url 'expedition:cargo_list' %}">← Cargo tracking</a>
+    <div class="detail-heading">
+      <div>
+        <span class="mono eyebrow">{{ cargo.reference }}</span>
+        <h1>{{ cargo.description }}</h1>
+        <p class="lead">Booked by {{ cargo.sender_name }} for {{ cargo.expedition.name }}.</p>
+      </div>
+      <span class="badge badge-large badge-{{ cargo.status|lower }}">{{ cargo.get_status_display }}</span>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    <div class="grid grid-4 fact-grid">
+      <div class="fact"><span>Origin</span><strong>{{ cargo.origin }}</strong></div>
+      <div class="fact"><span>Destination</span><strong>{{ cargo.destination }}</strong></div>
+      <div class="fact"><span>Weight</span><strong>{{ cargo.weight_kg|floatformat:2 }} kg</strong></div>
+      <div class="fact"><span>ETA</span><strong>{{ cargo.eta|default:"—" }}</strong></div>
+      <div class="fact"><span>Mission</span><strong><a href="{{ cargo.expedition.get_absolute_url }}">{{ cargo.expedition.code }}</a></strong></div>
+      <div class="fact"><span>Booked on</span><strong>{{ cargo.created_at|date:"d M Y H:i" }}</strong></div>
+    </div>
+    <div class="callout mt-5">
+      <h3>Route progress</h3>
+      <ol class="tracker">
+        <li class="done">Booked</li>
+        <li class="{% if cargo.status == 'IN_TRANSIT' or cargo.status == 'DELIVERED' %}done{% endif %}">In transit</li>
+        <li class="{% if cargo.status == 'DELIVERED' %}done{% endif %}">Delivered</li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}

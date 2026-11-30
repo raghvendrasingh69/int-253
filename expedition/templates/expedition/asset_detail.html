@@ -1,0 +1,45 @@
+{% extends 'expedition/base.html' %}
+{% block title %}{{ asset.tag }} | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero hero-detail">
+  <div class="container">
+    <a class="text-link" href="{% url 'expedition:asset_list' %}">← Asset register</a>
+    <div class="detail-heading">
+      <div>
+        <span class="mono eyebrow">{{ asset.tag }}</span>
+        <h1>{{ asset.name }}</h1>
+        <p class="lead">{{ asset.category.name }} · stored at {{ asset.base_camp.name }}</p>
+      </div>
+      <div class="detail-actions">
+        {% if perms.expedition.change_asset %}
+          <a class="btn btn-outline btn-small" href="{% url 'expedition:asset_update' asset.pk %}">Edit asset</a>
+        {% endif %}
+        {% if perms.expedition.delete_asset %}
+          <form method="post" action="{% url 'expedition:asset_delete' asset.pk %}" onsubmit="return confirm('Delete {{ asset.tag }}?');">
+            {% csrf_token %}<button class="btn btn-danger btn-small" type="submit">Delete</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-4 fact-grid">
+      <div class="fact"><span>Status</span><strong><span class="badge badge-{{ asset.status|lower }}">{{ asset.get_status_display }}</span></strong></div>
+      <div class="fact"><span>Condition</span><strong>{{ asset.get_condition_display }}</strong></div>
+      <div class="fact"><span>Assigned mission</span><strong>{{ asset.expedition.code|default:"—" }}</strong></div>
+      <div class="fact"><span>Custodian</span><strong>{{ asset.assigned_to|default:"Unassigned" }}</strong></div>
+      <div class="fact"><span>Purchase date</span><strong>{{ asset.purchase_date|default:"—" }}</strong></div>
+      <div class="fact"><span>Book value</span><strong>${{ asset.value_usd|floatformat:2 }}</strong></div>
+      <div class="fact"><span>Base camp</span><strong><a href="{{ asset.base_camp.get_absolute_url }}">{{ asset.base_camp.code }}</a></strong></div>
+      <div class="fact"><span>Category</span><strong>{{ asset.category.name }}</strong></div>
+    </div>
+    {% if asset.notes %}
+      <div class="callout mt-5"><h3>Notes</h3><p>{{ asset.notes }}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Base camps | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Network</span>
+    <h1>Base camps</h1>
+    <p class="lead">Our hubs across the Arctic and Antarctic. Counts come from related records with the ORM.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for base in bases %}
+        <a class="base-card" href="{{ base.get_absolute_url }}">
+          <div class="base-top"><span class="badge badge-{{ base.status|lower }}">{{ base.get_status_display }}</span><span class="mono">{{ base.code }}</span></div>
+          <h3>{{ base.name }}</h3>
+          <p class="muted">{{ base.region }}</p>
+          <p class="coords mono"> {{ base.latitude }}, {{ base.longitude }}</p>
+          <div class="base-counts"><span><strong>{{ base.expedition_count }}</strong> missions</span><span><strong>{{ base.total_assets }}</strong> assets</span></div>
+        </a>
+      {% empty %}<p class="muted">No base camps yet.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

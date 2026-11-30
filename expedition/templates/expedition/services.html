@@ -1,0 +1,30 @@
+{% extends 'expedition/base.html' %}
+{% block title %}Services | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">What we do</span>
+    <h1>Polar logistics services</h1>
+    <p class="lead">Six connected capabilities, one accountable team. Click a service to see how it supports a mission.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3 service-grid">
+      {% for service in services %}
+        <a class="service-card" href="{{ service.get_absolute_url }}">
+          <div class="service-icon icon-{{ service.icon }}"></div>
+          {% if not service.is_featured %}<span class="badge badge-planning">Archive</span>{% endif %}
+          <h3>{{ service.name }}</h3>
+          <p>{{ service.tagline }}</p>
+          <span class="card-link">View service →</span>
+        </a>
+      {% empty %}
+        <p>No services yet. Run <code>python manage.py seed_demo_data</code>.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
