@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Field Engineering">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#041D35"/><stop offset="100%" stop-color="#20486A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <path d="M0 375 C260 355 540 385 800 360 L800 520 L0 520 Z" fill="#143B5E"/>
+  <!-- Satellite & radio telemetry tower -->
+  <g transform="translate(560 120)">
+    <path d="M40 265 L65 40 L90 265" fill="none" stroke="#E4DBD0" stroke-width="3" opacity="0.75"/>
+    <line x1="48" y1="190" x2="82" y2="190" stroke="#E4DBD0" stroke-width="2" opacity="0.6"/>
+    <line x1="54" y1="125" x2="76" y2="125" stroke="#E4DBD0" stroke-width="2" opacity="0.6"/>
+    <circle cx="65" cy="36" r="6" fill="#A8FB98"/>
+    <circle cx="65" cy="36" r="28" fill="none" stroke="#A8FB98" stroke-width="2" opacity="0.45"/>
+    <circle cx="65" cy="36" r="52" fill="none" stroke="#A8FB98" stroke-width="1.5" opacity="0.25"/>
+  </g>
+  <!-- Solar array & field generator shelter -->
+  <g transform="translate(380 305)">
+    <rect x="0" y="25" width="120" height="65" rx="6" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="18" y="42" width="34" height="20" rx="3" fill="#A8FB98" opacity="0.85"/>
+    <polygon points="145,52 245,28 265,68 165,90" fill="#20486A" stroke="#A8FB98" stroke-opacity="0.7" stroke-width="2"/>
+    <line x1="205" y1="38" x2="205" y2="92" stroke="#E4DBD0" stroke-width="3" opacity="0.75"/>
+  </g>
+</svg>

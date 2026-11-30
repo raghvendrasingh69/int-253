@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Polar logistics convoy and Arctic supply base">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#03192F"/>
+      <stop offset="55%" stop-color="#062B4F"/>
+      <stop offset="100%" stop-color="#1A3F60"/>
+    </linearGradient>
+    <linearGradient id="aurora1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8FB98" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#A8FB98" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#20486A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurora2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A8FB98" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#A8FB98" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#062B4F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27557B"/>
+      <stop offset="100%" stop-color="#0B2E4F"/>
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#356890"/>
+      <stop offset="100%" stop-color="#11375B"/>
+    </linearGradient>
+    <linearGradient id="snowGround" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#133A5E"/>
+      <stop offset="45%" stop-color="#235076"/>
+      <stop offset="100%" stop-color="#4A7A9E"/>
+    </linearGradient>
+    <linearGradient id="headlight" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#A8FB98" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#A8FB98" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="baseGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A8FB98" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#E4DBD0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#062B4F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night polar sky -->
+  <rect width="1600" height="900" fill="url(#skyGrad)"/>
+
+  <!-- Stars -->
+  <g fill="#E4DBD0" opacity="0.55">
+    <circle cx="190" cy="110" r="1.4"/><circle cx="340" cy="80" r="1.2"/><circle cx="510" cy="145" r="1.6"/>
+    <circle cx="670" cy="70" r="1.3"/><circle cx="820" cy="120" r="1.8"/><circle cx="960" cy="65" r="1.2"/>
+    <circle cx="1110" cy="95" r="1.5"/><circle cx="1310" cy="60" r="1.4"/><circle cx="1480" cy="115" r="1.7"/>
+    <circle cx="910" cy="195" r="1.1"/><circle cx="1220" cy="175" r="1.3"/><circle cx="1410" cy="190" r="1.2"/>
+  </g>
+
+  <!-- Aurora ribbons on upper right -->
+  <path d="M760 280 C920 140, 1080 240, 1230 110 C1340 20, 1470 90, 1600 30 L1600 320 C1450 260, 1320 330, 1180 260 C1020 180, 900 310, 760 280 Z" fill="url(#aurora1)"/>
+  <path d="M880 330 C1040 200, 1190 290, 1360 175 C1460 110, 1540 140, 1600 120 L1600 380 C1460 340, 1320 390, 1170 330 C1040 280, 960 350, 880 330 Z" fill="url(#aurora2)"/>
+
+  <!-- Far mountain range -->
+  <path d="M0 540 L180 410 L320 480 L510 340 L670 465 L840 355 L1000 445 L1170 315 L1330 430 L1470 340 L1600 420 L1600 900 L0 900 Z" fill="url(#ridgeFar)"/>
+  <path d="M510 340 L570 400 L515 390 L470 420 Z M840 355 L895 405 L845 395 L805 415 Z M1170 315 L1225 378 L1172 364 L1132 385 Z M1470 340 L1520 392 L1474 380 L1438 400 Z" fill="#E4DBD0" opacity="0.22"/>
+
+  <!-- Mid glacier ridge -->
+  <path d="M0 585 L240 495 L420 555 L610 475 L790 545 L970 485 L1160 540 L1380 470 L1600 520 L1600 900 L0 900 Z" fill="url(#ridgeMid)"/>
+
+  <!-- Snow plains & wind drifts -->
+  <path d="M0 600 C300 570 540 615 840 575 C1120 540 1360 575 1600 550 L1600 900 L0 900 Z" fill="url(#snowGround)"/>
+  <path d="M0 685 C340 650 660 715 980 665 C1240 625 1440 665 1600 640" fill="none" stroke="#E4DBD0" stroke-width="2" opacity="0.16"/>
+  <path d="M120 770 C480 725 820 795 1180 740 C1380 710 1500 735 1600 720" fill="none" stroke="#E4DBD0" stroke-width="2.5" opacity="0.2"/>
+
+  <!-- Supply route tracks in snow -->
+  <path d="M520 900 C690 805 870 735 1030 680 C1180 628 1280 595 1370 568" fill="none" stroke="#062B4F" stroke-width="18" opacity="0.28"/>
+  <path d="M560 900 C725 808 895 738 1045 683 C1190 630 1285 597 1370 568" fill="none" stroke="#A8FB98" stroke-width="2" stroke-dasharray="10 14" opacity="0.35"/>
+
+  <!-- Distant lit Arctic logistics base camp (right background) -->
+  <g transform="translate(1150 485)">
+    <ellipse cx="145" cy="70" rx="190" ry="68" fill="url(#baseGlow)"/>
+    <!-- Radio / radar mast -->
+    <line x1="72" y1="-25" x2="72" y2="62" stroke="#E4DBD0" stroke-width="2.5" opacity="0.75"/>
+    <line x1="62" y1="-8" x2="82" y2="-8" stroke="#E4DBD0" stroke-width="2" opacity="0.75"/>
+    <circle cx="72" cy="-28" r="3" fill="#A8FB98"/>
+    <line x1="235" y1="-15" x2="235" y2="62" stroke="#E4DBD0" stroke-width="2.5" opacity="0.7"/>
+    <circle cx="235" cy="-18" r="3" fill="#A8FB98"/>
+    <!-- Geodesic supply domes -->
+    <path d="M15 62 A24 24 0 0 1 63 62 Z" fill="#20486A" stroke="#E4DBD0" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M245 62 A26 26 0 0 1 297 62 Z" fill="#20486A" stroke="#E4DBD0" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Main logistics depot buildings -->
+    <rect x="85" y="34" width="76" height="28" rx="3" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.5"/>
+    <rect x="166" y="40" width="56" height="22" rx="3" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.5"/>
+    <!-- Lit windows -->
+    <g fill="#A8FB98" opacity="0.9">
+      <rect x="94" y="43" width="10" height="7" rx="1"/><rect x="110" y="43" width="10" height="7" rx="1"/>
+      <rect x="126" y="43" width="10" height="7" rx="1"/><rect x="142" y="43" width="10" height="7" rx="1"/>
+      <rect x="174" y="47" width="9" height="6" rx="1"/><rect x="190" y="47" width="9" height="6" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Escort tracked hauler (mid-right) -->
+  <g transform="translate(1205 605) scale(0.72)">
+    <polygon points="-220,38 0,24 0,48 -220,76" fill="url(#headlight)" transform="scale(-1,1)"/>
+    <ellipse cx="75" cy="74" rx="82" ry="12" fill="#03192F" opacity="0.45"/>
+    <rect x="14" y="16" width="112" height="44" rx="8" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="24" y="24" width="32" height="16" rx="3" fill="#A8FB98" opacity="0.75"/>
+    <rect x="64" y="20" width="52" height="22" rx="3" fill="#20486A"/>
+    <rect x="8" y="54" width="124" height="16" rx="8" fill="#03192F"/>
+    <!-- Towed cargo sled -->
+    <line x1="126" y1="60" x2="162" y2="66" stroke="#E4DBD0" stroke-width="3" opacity="0.7"/>
+    <path d="M160 66 L265 66 Q278 66 284 56" fill="none" stroke="#E4DBD0" stroke-width="4" stroke-linecap="round"/>
+    <rect x="172" y="34" width="40" height="28" rx="3" fill="#20486A" stroke="#A8FB98" stroke-opacity="0.5"/>
+    <rect x="216" y="38" width="36" height="24" rx="3" fill="#E4DBD0" opacity="0.85"/>
+    <circle cx="48" cy="12" r="4" fill="#A8FB98"/>
+  </g>
+
+  <!-- Lead polar cargo convoy hauler + sleds (foreground right) -->
+  <g transform="translate(830 655)">
+    <!-- Headlight beam ahead toward depot -->
+    <polygon points="150,48 410,12 410,92 150,74" fill="url(#headlight)" opacity="0.75"/>
+    <!-- Ground shadow -->
+    <ellipse cx="140" cy="128" rx="165" ry="20" fill="#03192F" opacity="0.5"/>
+    <!-- Rear articulated module -->
+    <rect x="0" y="34" width="114" height="68" rx="10" fill="#0A345C" stroke="#E4DBD0" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="12" y="46" width="38" height="22" rx="4" fill="#20486A"/>
+    <rect x="58" y="46" width="42" height="22" rx="4" fill="#20486A"/>
+    <rect x="10" y="26" width="94" height="8" rx="3" fill="#20486A"/>
+    <!-- Coupling -->
+    <rect x="114" y="76" width="18" height="10" fill="#E4DBD0" opacity="0.75"/>
+    <!-- Front tractor cab -->
+    <rect x="130" y="22" width="128" height="80" rx="12" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.65" stroke-width="2"/>
+    <rect x="184" y="34" width="58" height="28" rx="5" fill="#A8FB98" opacity="0.82"/>
+    <rect x="142" y="36" width="32" height="24" rx="4" fill="#20486A"/>
+    <!-- Roof rack & beacon -->
+    <rect x="146" y="13" width="84" height="9" rx="3" fill="#20486A"/>
+    <circle cx="176" cy="9" r="5" fill="#A8FB98"/>
+    <circle cx="176" cy="9" r="12" fill="#A8FB98" opacity="0.28"/>
+    <!-- Headlight & tail light -->
+    <circle cx="256" cy="76" r="5" fill="#FFFFFF"/>
+    <rect x="2" y="72" width="6" height="12" rx="2" fill="#A8FB98"/>
+    <!-- Heavy caterpillar tracks -->
+    <rect x="-4" y="96" width="122" height="28" rx="14" fill="#03192F" stroke="#20486A" stroke-width="2"/>
+    <rect x="126" y="96" width="136" height="28" rx="14" fill="#03192F" stroke="#20486A" stroke-width="2"/>
+    <g fill="#E4DBD0" opacity="0.65">
+      <circle cx="16" cy="110" r="7"/><circle cx="42" cy="110" r="7"/><circle cx="68" cy="110" r="7"/><circle cx="96" cy="110" r="7"/>
+      <circle cx="146" cy="110" r="7"/><circle cx="176" cy="110" r="7"/><circle cx="206" cy="110" r="7"/><circle cx="240" cy="110" r="7"/>
+    </g>
+
+    <!-- Heavy freight sled behind convoy -->
+    <line x1="-4" y1="108" x2="-46" y2="114" stroke="#E4DBD0" stroke-width="4" opacity="0.8"/>
+    <g transform="translate(-230 62)">
+      <ellipse cx="95" cy="64" rx="108" ry="13" fill="#03192F" opacity="0.45"/>
+      <path d="M-10 46 Q0 58 18 58 L184 58" fill="none" stroke="#E4DBD0" stroke-width="5" stroke-linecap="round"/>
+      <rect x="14" y="14" width="68" height="40" rx="4" fill="#20486A" stroke="#E4DBD0" stroke-opacity="0.5"/>
+      <rect x="86" y="6" width="54" height="48" rx="4" fill="#E4DBD0" opacity="0.88"/>
+      <rect x="144" y="18" width="38" height="36" rx="4" fill="#A8FB98" opacity="0.85"/>
+      <line x1="14" y1="30" x2="182" y2="30" stroke="#062B4F" stroke-width="2.5" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Subtle snow particles -->
+  <g fill="#FFFFFF" opacity="0.42">
+    <circle cx="720" cy="480" r="2"/><circle cx="890" cy="540" r="1.8"/><circle cx="1040" cy="460" r="2.2"/>
+    <circle cx="1180" cy="760" r="2"/><circle cx="1360" cy="690" r="1.6"/><circle cx="1490" cy="590" r="2"/>
+    <circle cx="960" cy="820" r="1.8"/><circle cx="640" cy="620" r="1.5"/><circle cx="1540" cy="790" r="2.2"/>
+  </g>
+</svg>

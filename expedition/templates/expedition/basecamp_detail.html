@@ -17,17 +17,22 @@
 <section class="section">
   <div class="container detail-columns">
     <div>
+      {% if perms.expedition.view_expedition %}
       <h2>Missions from this base</h2>
       <ul class="list-card">
         {% for expedition in expeditions %}
           <li><a href="{{ expedition.get_absolute_url }}">{{ expedition.name }}</a><span class="mono">{{ expedition.code }}</span><span class="badge badge-{{ expedition.status|lower }}">{{ expedition.get_status_display }}</span></li>
         {% empty %}<li class="muted">No missions scheduled.</li>{% endfor %}
       </ul>
-      <h2 class="mt-5">Crew on site</h2>
+      {% endif %}
+      {% if perms.expedition.view_personnel %}
+      <h2 class="{% if perms.expedition.view_expedition %}mt-5{% endif %}">Crew on site</h2>
       <div class="grid grid-3">
         {% for member in people %}<div class="crew-card"><strong>{{ member.full_name }}</strong><span>{{ member.get_role_display }}</span></div>{% empty %}<p class="muted">No crew assigned.</p>{% endfor %}
       </div>
+      {% endif %}
     </div>
+    {% if perms.expedition.view_asset %}
     <div>
       <h2>Assets at {{ base.code }}</h2>
       <ul class="list-card">
@@ -36,6 +41,7 @@
         {% empty %}<li class="muted">No assets stored here.</li>{% endfor %}
       </ul>
     </div>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

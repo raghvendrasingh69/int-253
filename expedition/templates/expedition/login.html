@@ -6,7 +6,7 @@
     {% csrf_token %}
     <span class="eyebrow">Member access</span>
     <h1>Log in</h1>
-    <p class="muted">Use a demo account created by <code>seed_demo_data</code>, e.g. <strong>manager / Polar@2026</strong>.</p>
+    <p class="muted">Sign in with your NORTHSTAR account credentials.</p>
     <input type="hidden" name="next" value="{{ next }}">
     {% for field in form %}
       <div class="form-row {% if field.errors %}has-error{% endif %}">

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Depot and Warehousing">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05213B"/><stop offset="100%" stop-color="#1E476A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <path d="M0 365 C280 340 560 375 800 350 L800 520 L0 520 Z" fill="#13395B"/>
+  <!-- Polar warehouse hangar & stacked containers -->
+  <g transform="translate(360 220)">
+    <!-- Hangar -->
+    <path d="M90 155 L90 70 Q190 22 290 70 L290 155 Z" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="132" y="88" width="116" height="67" fill="#0C355B" stroke="#A8FB98" stroke-opacity="0.45"/>
+    <line x1="132" y1="110" x2="248" y2="110" stroke="#20486A" stroke-width="2"/>
+    <line x1="132" y1="132" x2="248" y2="132" stroke="#20486A" stroke-width="2"/>
+    <!-- Stacked shipping containers -->
+    <rect x="0" y="110" width="80" height="45" rx="3" fill="#20486A" stroke="#E4DBD0" stroke-opacity="0.55"/>
+    <rect x="8" y="65" width="72" height="45" rx="3" fill="#E4DBD0" opacity="0.82"/>
+    <rect x="302" y="106" width="86" height="49" rx="3" fill="#A8FB98" opacity="0.78"/>
+    <rect x="310" y="62" width="70" height="44" rx="3" fill="#20486A" stroke="#E4DBD0" stroke-opacity="0.55"/>
+    <!-- Yard beacon -->
+    <line x1="295" y1="15" x2="295" y2="155" stroke="#E4DBD0" stroke-width="2.5" opacity="0.7"/>
+    <circle cx="295" cy="12" r="5" fill="#A8FB98"/>
+  </g>
+</svg>

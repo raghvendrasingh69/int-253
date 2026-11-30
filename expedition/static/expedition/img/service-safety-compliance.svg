@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Safety and Compliance">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#031A30"/><stop offset="100%" stop-color="#1E486B"/>
+    </linearGradient>
+    <radialGradient id="beacon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A8FB98" stop-opacity="0.5"/><stop offset="100%" stop-color="#062B4F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <path d="M0 370 C240 330 520 390 800 350 L800 520 L0 520 Z" fill="#133A5E"/>
+  <!-- Radar sweep rings -->
+  <g transform="translate(575 230)">
+    <circle cx="0" cy="0" r="150" fill="url(#beacon)"/>
+    <circle cx="0" cy="0" r="125" fill="none" stroke="#A8FB98" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.45"/>
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#A8FB98" stroke-width="1.8" opacity="0.55"/>
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#E4DBD0" stroke-width="2" opacity="0.6"/>
+    <!-- Shield emblem -->
+    <path d="M0 -32 L28 -18 L24 14 C20 30 8 40 0 44 C-8 40 -20 30 -24 14 L-28 -18 Z" fill="#062B4F" stroke="#A8FB98" stroke-width="2.5"/>
+    <path d="M-9 4 L-2 11 L12 -5" fill="none" stroke="#A8FB98" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Polar rescue outpost flag -->
+  <g transform="translate(425 270)">
+    <line x1="0" y1="0" x2="0" y2="105" stroke="#E4DBD0" stroke-width="3.5"/>
+    <path d="M0 4 L52 18 L0 34 Z" fill="#A8FB98" opacity="0.9"/>
+  </g>
+</svg>

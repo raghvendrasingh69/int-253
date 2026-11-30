@@ -7,7 +7,9 @@
   <p>This page does not exist (or the expedition moved camp). Try the links below.</p>
   <div class="hero-actions">
     <a href="{% url 'expedition:home' %}" class="btn btn-primary">Back to base</a>
-    <a href="{% url 'expedition:search' %}" class="btn btn-outline">Search the operation</a>
+    {% if perms.expedition.view_expedition or perms.expedition.view_asset or perms.expedition.view_cargo %}
+      <a href="{% url 'expedition:search' %}" class="btn btn-outline">Search the operation</a>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

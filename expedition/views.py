@@ -10,12 +10,14 @@ import logging
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.models import Group
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Count, Q, Sum
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .forms import (
@@ -100,6 +102,8 @@ def service_detail(request, slug):
 # ---------------------------------------------------------------------------
 # Expeditions
 # ---------------------------------------------------------------------------
+@login_required
+@permission_required('expedition.view_expedition', raise_exception=True)
 def expedition_list(request):
     form = SearchForm(request.GET or None, status_choices=Expedition.STATUS_CHOICES)
     expeditions = Expedition.objects.select_related('base_camp', 'leader')
@@ -122,6 +126,8 @@ def expedition_list(request):
     })
 
 
+@login_required
+@permission_required('expedition.view_expedition', raise_exception=True)
 def expedition_detail(request, pk):
     expedition = get_object_or_404(
         Expedition.objects.select_related('base_camp', 'leader'), pk=pk
@@ -177,6 +183,8 @@ def expedition_delete(request, pk):
 # ---------------------------------------------------------------------------
 # Assets
 # ---------------------------------------------------------------------------
+@login_required
+@permission_required('expedition.view_asset', raise_exception=True)
 def asset_list(request):
     form = SearchForm(request.GET or None, status_choices=Asset.STATUS_CHOICES)
     assets = Asset.objects.select_related('category', 'base_camp', 'expedition', 'assigned_to')
@@ -201,6 +209,8 @@ def asset_list(request):
     })
 
 
+@login_required
+@permission_required('expedition.view_asset', raise_exception=True)
 def asset_detail(request, pk):
     asset = get_object_or_404(
         Asset.objects.select_related('category', 'base_camp', 'expedition', 'assigned_to'),
@@ -254,6 +264,8 @@ def asset_delete(request, pk):
 # ---------------------------------------------------------------------------
 # Cargo, people and bases
 # ---------------------------------------------------------------------------
+@login_required
+@permission_required('expedition.view_cargo', raise_exception=True)
 def cargo_list(request):
     form = SearchForm(request.GET or None, status_choices=Cargo.STATUS_CHOICES)
     cargo = Cargo.objects.select_related('expedition')
@@ -272,12 +284,15 @@ def cargo_list(request):
     })
 
 
+@login_required
+@permission_required('expedition.view_cargo', raise_exception=True)
 def cargo_detail(request, pk):
     cargo = get_object_or_404(Cargo.objects.select_related('expedition'), pk=pk)
     return render(request, 'expedition/cargo_detail.html', {'cargo': cargo})
 
 
 @login_required
+@permission_required('expedition.add_cargo', raise_exception=True)
 def cargo_create(request):
     if request.method == 'POST':
         form = CargoForm(request.POST)
@@ -292,6 +307,37 @@ def cargo_create(request):
     })
 
 
+@login_required
+@permission_required('expedition.change_cargo', raise_exception=True)
+def cargo_update(request, pk):
+    cargo = get_object_or_404(Cargo, pk=pk)
+    if request.method == 'POST':
+        form = CargoForm(request.POST, instance=cargo)
+        if form.is_valid():
+            form.save()
+            logger.info('Cargo updated: %s by %s', cargo.reference, request.user)
+            return redirect(cargo.get_absolute_url())
+    else:
+        form = CargoForm(instance=cargo)
+    return render(request, 'expedition/form.html', {
+        'form': form, 'title': f'Edit {cargo.reference}',
+        'cancel_url': cargo.get_absolute_url(),
+    })
+
+
+@require_POST
+@login_required
+@permission_required('expedition.delete_cargo', raise_exception=True)
+def cargo_delete(request, pk):
+    cargo = get_object_or_404(Cargo, pk=pk)
+    reference = cargo.reference
+    cargo.delete()
+    logger.info('Cargo deleted: %s by %s', reference, request.user)
+    return redirect('expedition:cargo_list')
+
+
+@login_required
+@permission_required('expedition.view_personnel', raise_exception=True)
 def personnel_list(request):
     people = Personnel.objects.select_related('expedition', 'base_camp')
     role = request.GET.get('role', '')
@@ -304,6 +350,8 @@ def personnel_list(request):
     })
 
 
+@login_required
+@permission_required('expedition.view_basecamp', raise_exception=True)
 def basecamp_list(request):
     bases = BaseCamp.objects.annotate(
         expedition_count=Count('expeditions', distinct=True),
@@ -312,6 +360,8 @@ def basecamp_list(request):
     return render(request, 'expedition/basecamps.html', {'bases': bases})
 
 
+@login_required
+@permission_required('expedition.view_basecamp', raise_exception=True)
 def basecamp_detail(request, pk):
     base = get_object_or_404(BaseCamp, pk=pk)
     return render(request, 'expedition/basecamp_detail.html', {
@@ -325,7 +375,15 @@ def basecamp_detail(request, pk):
 # ---------------------------------------------------------------------------
 # Search, contact and dashboard
 # ---------------------------------------------------------------------------
+@login_required
 def global_search(request):
+    can_search_expeditions = request.user.has_perm('expedition.view_expedition')
+    can_search_assets = request.user.has_perm('expedition.view_asset')
+    can_search_cargo = request.user.has_perm('expedition.view_cargo')
+    can_search_people = request.user.has_perm('expedition.view_personnel')
+    if not any((can_search_expeditions, can_search_assets, can_search_cargo)):
+        raise PermissionDenied
+
     query = request.GET.get('q', '').strip()
     results = {'expeditions': [], 'assets': [], 'cargo': [], 'people': []}
     if query:
@@ -333,14 +391,16 @@ def global_search(request):
         results = {
             'expeditions': Expedition.objects.filter(
                 Q(name__icontains=query) | Q(code__icontains=query)
-            )[:5],
+            )[:5] if can_search_expeditions else [],
             'assets': Asset.objects.filter(
                 Q(name__icontains=query) | Q(tag__icontains=query)
-            )[:5],
+            )[:5] if can_search_assets else [],
             'cargo': Cargo.objects.filter(
                 Q(reference__icontains=query) | Q(description__icontains=query)
-            )[:5],
-            'people': Personnel.objects.filter(full_name__icontains=query)[:5],
+            )[:5] if can_search_cargo else [],
+            'people': Personnel.objects.filter(
+                full_name__icontains=query
+            )[:5] if can_search_people else [],
         }
     return render(request, 'expedition/search.html', {
         'query': query, 'results': results,
@@ -394,7 +454,7 @@ def login_view(request):
             login(request, user)
             request.session['display_name'] = user.get_full_name() or user.username
             next_url = request.POST.get('next') or reverse('expedition:dashboard')
-            if not next_url.startswith('/'):
+            if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
                 next_url = reverse('expedition:dashboard')
             response = HttpResponseRedirect(next_url)
             if form.cleaned_data.get('remember_me'):

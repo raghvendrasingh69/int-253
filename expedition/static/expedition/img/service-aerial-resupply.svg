@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aerial Resupply">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#03192E"/><stop offset="100%" stop-color="#20486A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <!-- Aurora arc -->
+  <path d="M350 110 C490 35 640 120 800 45 L800 175 C640 215 480 140 350 110 Z" fill="#A8FB98" opacity="0.18"/>
+  <!-- Polar peaks -->
+  <path d="M0 370 L160 270 L290 340 L450 225 L620 330 L740 250 L800 285 L800 520 L0 520 Z" fill="#0E3052"/>
+  <path d="M0 415 C260 390 540 420 800 395 L800 520 L0 520 Z" fill="#1A4469"/>
+  <!-- Flight trajectory -->
+  <path d="M220 265 Q410 215 555 155" fill="none" stroke="#A8FB98" stroke-width="2.5" stroke-dasharray="8 10" opacity="0.65"/>
+  <!-- Ski-equipped supply aircraft -->
+  <g transform="translate(505 120) rotate(-11)">
+    <path d="M10 38 L135 28 L175 14 L182 32 L145 48 L35 54 Z" fill="#E4DBD0" opacity="0.92"/>
+    <path d="M72 22 L125 0 L138 6 L92 34 Z" fill="#A8FB98" opacity="0.9"/>
+    <rect x="40" y="34" width="22" height="9" rx="2" fill="#062B4F"/>
+    <rect x="68" y="32" width="18" height="9" rx="2" fill="#062B4F"/>
+    <!-- Skis -->
+    <line x1="48" y1="62" x2="112" y2="62" stroke="#A8FB98" stroke-width="4" stroke-linecap="round"/>
+    <line x1="65" y1="52" x2="72" y2="62" stroke="#E4DBD0" stroke-width="2.5"/>
+    <line x1="92" y1="50" x2="96" y2="62" stroke="#E4DBD0" stroke-width="2.5"/>
+  </g>
+  <!-- Drop zone marker -->
+  <circle cx="635" cy="420" r="24" fill="none" stroke="#A8FB98" stroke-width="2.5" opacity="0.6"/>
+  <circle cx="635" cy="420" r="6" fill="#A8FB98" opacity="0.9"/>
+</svg>

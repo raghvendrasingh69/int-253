@@ -23,15 +23,21 @@
       <nav class="main-nav" aria-label="Main navigation">
         <a href="{% url 'expedition:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
         <a href="{% url 'expedition:service_list' %}">Services</a>
-        <a href="{% url 'expedition:expedition_list' %}">Expeditions</a>
-        <a href="{% url 'expedition:asset_list' %}">Assets</a>
-        <a href="{% url 'expedition:cargo_list' %}">Cargo</a>
-        <a href="{% url 'expedition:personnel_list' %}">Crew</a>
-        <a href="{% url 'expedition:basecamp_list' %}">Bases</a>
+        {% if user.is_authenticated %}
+          {% if perms.expedition.view_expedition %}<a href="{% url 'expedition:expedition_list' %}">Expeditions</a>{% endif %}
+          {% if perms.expedition.view_asset %}<a href="{% url 'expedition:asset_list' %}">Assets</a>{% endif %}
+          {% if perms.expedition.view_cargo %}<a href="{% url 'expedition:cargo_list' %}">Cargo</a>{% endif %}
+          {% if perms.expedition.view_personnel %}<a href="{% url 'expedition:personnel_list' %}">Crew</a>{% endif %}
+          {% if perms.expedition.view_basecamp %}<a href="{% url 'expedition:basecamp_list' %}">Bases</a>{% endif %}
+        {% else %}
+          <a href="{% url 'expedition:contact' %}">Contact</a>
+        {% endif %}
       </nav>
 
       <div class="header-actions">
-        <a class="icon-link" href="{% url 'expedition:search' %}" title="Search">⌕</a>
+        {% if perms.expedition.view_expedition or perms.expedition.view_asset or perms.expedition.view_cargo %}
+          <a class="icon-link" href="{% url 'expedition:search' %}" title="Search">⌕</a>
+        {% endif %}
         <button class="icon-link" type="submit" form="theme-form" title="Toggle theme">
           {% if theme == 'dark' %}☀{% else %}☾{% endif %}
         </button>
@@ -65,22 +71,31 @@
         </a>
         <p>Integrated planning, transport and asset control for expeditions in the harshest places on earth.</p>
       </div>
+      {% if perms.expedition.view_expedition or perms.expedition.view_asset or perms.expedition.view_cargo or perms.expedition.view_basecamp %}
       <div>
         <h4>Operations</h4>
         <ul>
-          <li><a href="{% url 'expedition:expedition_list' %}">Expeditions</a></li>
-          <li><a href="{% url 'expedition:asset_list' %}">Asset register</a></li>
-          <li><a href="{% url 'expedition:cargo_list' %}">Cargo tracking</a></li>
-          <li><a href="{% url 'expedition:basecamp_list' %}">Base camps</a></li>
+          {% if perms.expedition.view_expedition %}<li><a href="{% url 'expedition:expedition_list' %}">Expeditions</a></li>{% endif %}
+          {% if perms.expedition.view_asset %}<li><a href="{% url 'expedition:asset_list' %}">Asset register</a></li>{% endif %}
+          {% if perms.expedition.view_cargo %}<li><a href="{% url 'expedition:cargo_list' %}">Cargo tracking</a></li>{% endif %}
+          {% if perms.expedition.view_basecamp %}<li><a href="{% url 'expedition:basecamp_list' %}">Base camps</a></li>{% endif %}
         </ul>
       </div>
+      {% endif %}
       <div>
         <h4>Company</h4>
         <ul>
           <li><a href="{% url 'expedition:service_list' %}">Our services</a></li>
-          <li><a href="{% url 'expedition:personnel_list' %}">Field crew</a></li>
+          {% if perms.expedition.view_personnel %}
+            <li><a href="{% url 'expedition:personnel_list' %}">Field crew</a></li>
+          {% endif %}
           <li><a href="{% url 'expedition:contact' %}">Contact us</a></li>
-          <li><a href="{% url 'expedition:dashboard' %}">Control room</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'expedition:dashboard' %}">Control room</a></li>
+          {% else %}
+            <li><a href="{% url 'expedition:login' %}">Member login</a></li>
+            <li><a href="{% url 'expedition:register' %}">Create account</a></li>
+          {% endif %}
         </ul>
       </div>
       <div>

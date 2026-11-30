@@ -17,26 +17,47 @@
       <div class="fact"><span>Browser cookie</span><strong>{{ browser_visits }}</strong></div>
     </div>
 
+    <div class="hero-actions mt-4">
+      {% if perms.expedition.add_expedition %}<a class="btn btn-primary btn-small" href="{% url 'expedition:expedition_create' %}">+ New expedition</a>{% endif %}
+      {% if perms.expedition.add_asset %}<a class="btn btn-primary btn-small" href="{% url 'expedition:asset_create' %}">+ Register asset</a>{% endif %}
+      {% if perms.expedition.add_cargo %}<a class="btn btn-outline btn-small" href="{% url 'expedition:cargo_create' %}">+ Book cargo</a>{% endif %}
+      {% if perms.expedition.view_personnel %}<a class="btn btn-outline btn-small" href="{% url 'expedition:personnel_list' %}">Field crew</a>{% endif %}
+      {% if perms.expedition.view_basecamp %}<a class="btn btn-outline btn-small" href="{% url 'expedition:basecamp_list' %}">Base camps</a>{% endif %}
+    </div>
+
+    {% if perms.expedition.view_expedition %}
     <h2 class="mt-5">Missions you lead</h2>
     <ul class="list-card">
       {% for expedition in my_expeditions %}
         <li><a href="{{ expedition.get_absolute_url }}">{{ expedition.name }}</a><span class="mono">{{ expedition.code }}</span><span class="badge badge-{{ expedition.status|lower }}">{{ expedition.get_status_display }}</span></li>
       {% empty %}<li class="muted">You are not assigned as a mission leader yet.</li>{% endfor %}
     </ul>
+    {% endif %}
 
     <div class="grid grid-2 mt-5">
       <div>
         <h2>Assets in your care</h2>
         <ul class="list-card">
-          {% for asset in my_assets %}<li><a href="{{ asset.get_absolute_url }}">{{ asset.name }}</a><span class="mono">{{ asset.tag }}</span></li>{% empty %}<li class="muted">No assets assigned to you.</li>{% endfor %}
+          {% for asset in my_assets %}
+            <li>
+              {% if perms.expedition.view_asset %}
+                <a href="{{ asset.get_absolute_url }}">{{ asset.name }}</a>
+              {% else %}
+                <span>{{ asset.name }}</span>
+              {% endif %}
+              <span class="mono">{{ asset.tag }}</span>
+            </li>
+          {% empty %}<li class="muted">No assets assigned to you.</li>{% endfor %}
         </ul>
       </div>
+      {% if perms.expedition.view_cargo %}
       <div>
         <h2>Recent cargo</h2>
         <ul class="list-card">
           {% for item in my_cargo %}<li><a href="{{ item.get_absolute_url }}">{{ item.description }}</a><span class="mono">{{ item.reference }}</span></li>{% empty %}<li class="muted">No cargo on your missions.</li>{% endfor %}
         </ul>
       </div>
+      {% endif %}
     </div>
   </div>
 </section>

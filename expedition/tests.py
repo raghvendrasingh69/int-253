@@ -166,6 +166,7 @@ class PublicViewTests(BaseDataMixin, TestCase):
         self.assertContains(response, 'Ice Road Transport')
 
     def test_regex_url_maps_to_the_same_detail_view(self):
+        self.client.force_login(self.make_user('viewer', with_permissions=True))
         match = resolve(f'/expeditions/{self.expedition.pk}/')
         self.assertEqual(match.func.__name__, 'expedition_detail')
         self.assertEqual(match.url_name, 'expedition_detail')
@@ -176,18 +177,21 @@ class PublicViewTests(BaseDataMixin, TestCase):
         self.assertContains(regex_response, 'Aurora Ice Core')
 
     def test_expedition_list_filters_with_get(self):
+        self.client.force_login(self.make_user('viewer', with_permissions=True))
         response = self.client.get(reverse('expedition:expedition_list'), {'q': 'aurora'})
         self.assertContains(response, 'Aurora Ice Core')
         self.assertEqual(list(response.context['expeditions']), [self.expedition])
         self.assertEqual(self.client.session['last_search'], 'aurora')
 
     def test_asset_list_and_detail(self):
+        self.client.force_login(self.make_user('viewer', with_permissions=True))
         listing = self.client.get(reverse('expedition:asset_list'))
         self.assertContains(listing, 'PX-1001')
         detail = self.client.get(self.asset.get_absolute_url())
         self.assertContains(detail, 'Tracked hauler')
 
     def test_basecamp_list_annotates_related_counts(self):
+        self.client.force_login(self.make_user('viewer', with_permissions=True))
         response = self.client.get(reverse('expedition:basecamp_list'))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'McMurdo Station')
@@ -199,6 +203,7 @@ class PublicViewTests(BaseDataMixin, TestCase):
         self.assertTemplateUsed(response, 'expedition/404.html')
 
     def test_global_search_finds_assets(self):
+        self.client.force_login(self.make_user('viewer', with_permissions=True))
         response = self.client.get(reverse('expedition:search'), {'q': 'PX-1001'})
         self.assertContains(response, 'Tracked hauler')
 
@@ -267,11 +272,143 @@ class FormAndPermissionViewTests(BaseDataMixin, TestCase):
         response = self.client.get(reverse('expedition:contact'))
         self.assertContains(response, 'csrfmiddlewaretoken')
 
+    def test_crew_is_restricted_to_crew_and_basecamp_pages(self):
+        crew = self.make_user('crew_member', with_permissions=False)
+        crew.user_permissions.set(
+            Permission.objects.filter(
+                content_type__app_label='expedition',
+                codename__in=['view_basecamp', 'view_personnel'],
+            )
+        )
+        self.client.force_login(crew)
+        self.assertEqual(self.client.get(reverse('expedition:personnel_list')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('expedition:basecamp_list')).status_code, 200)
+        self.assertEqual(
+            self.client.get(reverse('expedition:basecamp_detail', args=[self.camp.pk])).status_code,
+            200,
+        )
+        dashboard_page = self.client.get(reverse('expedition:dashboard'))
+        self.assertEqual(dashboard_page.status_code, 200)
+        self.assertNotContains(dashboard_page, reverse('expedition:cargo_list'))
+        self.assertNotContains(dashboard_page, reverse('expedition:asset_list'))
+        self.assertNotContains(dashboard_page, reverse('expedition:expedition_list'))
+
+        cargo = Cargo.objects.create(
+            reference='CR-2026-1', expedition=self.expedition, description='Supplies',
+            origin='A', destination='B', weight_kg=10, sender_name='Depot',
+        )
+        forbidden_urls = [
+            reverse('expedition:expedition_list'),
+            reverse('expedition:expedition_detail', args=[self.expedition.pk]),
+            reverse('expedition:asset_list'),
+            reverse('expedition:asset_detail', args=[self.asset.pk]),
+            reverse('expedition:cargo_list'),
+            reverse('expedition:cargo_detail', args=[cargo.pk]),
+            reverse('expedition:cargo_create'),
+            reverse('expedition:cargo_update', args=[cargo.pk]),
+            reverse('expedition:search'),
+            reverse('expedition:asset_create'),
+            reverse('expedition:expedition_create'),
+        ]
+        for url in forbidden_urls:
+            self.assertEqual(self.client.get(url).status_code, 403, f'Expected 403 for {url}')
+
+    def test_dispatcher_role_allows_cargo_workflow_and_blocks_manager_and_crew_pages(self):
+        dispatcher = self.make_user('dispatcher_user', with_permissions=False)
+        dispatcher.user_permissions.set(
+            Permission.objects.filter(
+                content_type__app_label='expedition',
+                codename__in=['add_cargo', 'change_cargo', 'view_cargo', 'view_expedition', 'view_asset'],
+            )
+        )
+        self.client.force_login(dispatcher)
+        self.assertEqual(self.client.get(reverse('expedition:asset_create')).status_code, 403)
+        self.assertEqual(self.client.get(reverse('expedition:expedition_create')).status_code, 403)
+        self.assertEqual(self.client.get(reverse('expedition:personnel_list')).status_code, 403)
+        self.assertEqual(self.client.get(reverse('expedition:basecamp_list')).status_code, 403)
+
+        cargo_page = self.client.get(reverse('expedition:cargo_list'))
+        self.assertContains(cargo_page, reverse('expedition:cargo_create'))
+        self.assertNotContains(cargo_page, reverse('expedition:personnel_list'))
+        response = self.client.post(reverse('expedition:cargo_create'), {
+            'reference': 'CR-2026-99',
+            'expedition': self.expedition.pk,
+            'description': 'Medical kits',
+            'origin': 'McMurdo',
+            'destination': 'Dome C',
+            'weight_kg': '50.00',
+            'sender_name': 'NORTHSTAR Depot',
+            'status': Cargo.STATUS_BOOKED,
+        })
+        self.assertEqual(response.status_code, 302)
+        cargo = Cargo.objects.get(reference='CR-2026-99')
+        edit_page = self.client.get(reverse('expedition:cargo_update', args=[cargo.pk]))
+        self.assertEqual(edit_page.status_code, 200)
+        delete_resp = self.client.post(reverse('expedition:cargo_delete', args=[cargo.pk]))
+        self.assertEqual(delete_resp.status_code, 403)
+
+    def test_manager_has_full_functions_including_cargo_edit_and_delete(self):
+        self.client.force_login(self.manager)
+        cargo = Cargo.objects.create(
+            reference='CR-2026-77', expedition=self.expedition, description='Fuel',
+            origin='McMurdo', destination='Dome C', weight_kg=25, sender_name='Depot',
+        )
+        for url in [
+            reverse('expedition:expedition_list'),
+            reverse('expedition:expedition_create'),
+            reverse('expedition:asset_list'),
+            reverse('expedition:asset_create'),
+            reverse('expedition:cargo_list'),
+            reverse('expedition:cargo_create'),
+            reverse('expedition:cargo_update', args=[cargo.pk]),
+            reverse('expedition:personnel_list'),
+            reverse('expedition:basecamp_list'),
+            reverse('expedition:search'),
+            reverse('expedition:dashboard'),
+        ]:
+            self.assertEqual(self.client.get(url).status_code, 200, f'Expected 200 for {url}')
+        delete_resp = self.client.post(reverse('expedition:cargo_delete', args=[cargo.pk]))
+        self.assertEqual(delete_resp.status_code, 302)
+        self.assertFalse(Cargo.objects.filter(pk=cargo.pk).exists())
+
 
 class AuthAndSessionTests(BaseDataMixin, TestCase):
     def setUp(self):
         self.make_data()
         self.user = self.make_user()
+
+    def test_operational_pages_redirect_anonymous_users_to_login(self):
+        protected_urls = [
+            reverse('expedition:expedition_list'),
+            reverse('expedition:expedition_detail', args=[self.expedition.pk]),
+            reverse('expedition:expedition_detail_regex', args=[self.expedition.pk]),
+            reverse('expedition:asset_list'),
+            reverse('expedition:asset_detail', args=[self.asset.pk]),
+            reverse('expedition:cargo_list'),
+            reverse('expedition:cargo_create'),
+            reverse('expedition:personnel_list'),
+            reverse('expedition:basecamp_list'),
+            reverse('expedition:basecamp_detail', args=[self.camp.pk]),
+            reverse('expedition:search'),
+            reverse('expedition:dashboard'),
+        ]
+        login_url = reverse('expedition:login')
+        for url in protected_urls:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 302, f'Expected redirect for {url}')
+            self.assertIn(login_url, response.url)
+
+    def test_home_hides_operational_previews_from_anonymous_users(self):
+        response = self.client.get(reverse('expedition:home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'Current expeditions')
+        self.assertNotContains(response, 'Ready for deployment')
+        self.assertNotContains(response, reverse('expedition:personnel_list'))
+
+    def test_login_page_does_not_expose_credentials(self):
+        response = self.client.get(reverse('expedition:login'))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'Polar@2026')
 
     def test_dashboard_redirects_anonymous_users_to_login(self):
         response = self.client.get(reverse('expedition:dashboard'))

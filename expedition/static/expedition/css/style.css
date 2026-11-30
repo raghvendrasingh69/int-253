@@ -162,29 +162,24 @@ code { background: var(--surface-2); color: var(--text-dark); padding: .1em .4em
 
 /* hero ------------------------------------------------------------------ */
 .hero {
+  position: relative;
   background:
-    radial-gradient(1100px 480px at 88% 8%, rgba(32, 72, 106, .85), transparent 65%),
+    linear-gradient(95deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 48%, rgba(6, 43, 79, .24) 100%),
+    url("../img/polar-hero-bg.jpg") center right / cover no-repeat,
     var(--brand);
-  padding: 5.2rem 0 4rem; overflow: hidden;
+  padding: 5.5rem 0 4.5rem;
+  overflow: hidden;
 }
-.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: center; }
+.hero-inner { position: relative; z-index: 1; }
+.hero-copy { max-width: 680px; }
+.hero-copy h1, .hero-copy .lead { text-shadow: 0 2px 14px rgba(6, 43, 79, .65); }
 .hero-copy h1 em { color: var(--accent); font-style: normal; }
 .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.8rem 0 2.4rem; }
-.hero-proof { display: flex; gap: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--hover); }
+.hero .btn-outline { background: rgba(6, 43, 79, .45); backdrop-filter: blur(4px); }
+.hero-proof { display: flex; gap: 2.2rem; padding-top: 1.4rem; border-top: 1px solid rgba(228, 219, 208, .25); }
 .hero-proof div { display: flex; flex-direction: column; }
 .hero-proof strong { font-size: 1.5rem; color: var(--accent); }
 .hero-proof span { font-size: .78rem; color: var(--vintage); }
-.hero-art { position: relative; background: var(--vintage); padding: 12px; border-radius: 22px; box-shadow: var(--shadow); }
-.hero-art img { width: 100%; border-radius: 14px; display: block; filter: sepia(.24) saturate(.82) contrast(.96); }
-.art-chip {
-  position: absolute; left: -1rem; bottom: 1.4rem; background: var(--surface); color: var(--text-dark);
-  padding: .65rem .9rem; border-radius: 10px; box-shadow: var(--shadow-sm); font-size: .8rem; border: 1px solid var(--hover);
-}
-.pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: .35rem; }
-.art-coords {
-  position: absolute; right: 1.8rem; top: 1.8rem; color: var(--accent); font-size: .75rem; letter-spacing: .1em;
-  background: var(--brand); padding: .35rem .6rem; border-radius: 6px;
-}
 .strip { border-block: 1px solid var(--hover); padding: 1.1rem 0; background: var(--hover); }
 .strip-inner { display: flex; align-items: center; gap: 2.2rem; flex-wrap: wrap; }
 .strip-inner span { font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
@@ -202,16 +197,63 @@ code { background: var(--surface-2); color: var(--text-dark); padding: .1em .4em
   width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px;
   background: var(--vintage); color: var(--brand); font-size: 1.4rem; margin-bottom: 1rem;
 }
-.feature-card p, .service-card p, .mode-card p, .note-card p { color: var(--text-dark); font-size: .93rem; margin-bottom: 0; }
+.feature-card p, .mode-card p, .note-card p { color: var(--text-dark); font-size: .93rem; margin-bottom: 0; }
 .service-card {
-  display: block; background: var(--surface); border: 1px solid var(--hover); border-radius: var(--radius);
-  padding: 1.7rem; box-shadow: var(--shadow-sm); transition: .2s ease; color: var(--text-dark);
-  min-height: 215px;
+  position: relative; display: flex; flex-direction: column;
+  border: 1px solid var(--hover); border-radius: var(--radius);
+  padding: 1.7rem; box-shadow: var(--shadow-sm); transition: .22s ease; color: #E4DBD0;
+  min-height: 225px; overflow: hidden;
+  background-color: var(--brand);
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .45) 100%),
+    url("../img/polar-hero-bg.jpg");
+  background-position: center; background-size: cover; background-repeat: no-repeat;
 }
-.service-card:hover { background: var(--surface-2); color: var(--text-dark); }
+.service-card:hover {
+  color: #FFFFFF; border-color: var(--accent);
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .78) 0%, rgba(6, 43, 79, .58) 55%, rgba(6, 43, 79, .32) 100%),
+    url("../img/polar-hero-bg.jpg");
+}
+.service-card.service-bg-ice-road {
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 55%, rgba(6, 43, 79, .35) 100%),
+    url("../img/service-ice-road.svg");
+}
+.service-card.service-bg-cold-chain {
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 55%, rgba(6, 43, 79, .35) 100%),
+    url("../img/service-cold-chain.svg");
+}
+.service-card.service-bg-aerial-resupply {
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 55%, rgba(6, 43, 79, .35) 100%),
+    url("../img/service-aerial-resupply.svg");
+}
+.service-card.service-bg-depot-warehousing {
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 55%, rgba(6, 43, 79, .35) 100%),
+    url("../img/service-depot-warehousing.svg");
+}
+.service-card.service-bg-field-engineering {
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 55%, rgba(6, 43, 79, .35) 100%),
+    url("../img/service-field-engineering.svg");
+}
+.service-card.service-bg-safety-compliance {
+  background-image:
+    linear-gradient(125deg, rgba(6, 43, 79, .88) 0%, rgba(6, 43, 79, .68) 55%, rgba(6, 43, 79, .35) 100%),
+    url("../img/service-safety-compliance.svg");
+}
+.service-card h3 { color: var(--accent); text-shadow: 0 2px 8px rgba(6, 43, 79, .7); }
+.section .service-card p, .section-tint .service-card p, .service-card p {
+  color: #E4DBD0; font-size: .93rem; margin-bottom: 0; text-shadow: 0 1px 6px rgba(6, 43, 79, .7);
+}
+.service-card .card-link { color: var(--accent); margin-top: auto; padding-top: .9rem; }
+.service-card:hover .card-link { color: #FFFFFF; }
 .service-icon {
   width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px;
-  background: var(--vintage); margin-bottom: 1.1rem;
+  background: rgba(228, 219, 208, .92); margin-bottom: 1.1rem;
 }
 .service-icon::before { content: "✦"; color: var(--brand); font-size: 1.6rem; }
 .icon-route::before { content: "➜"; }
@@ -274,7 +316,37 @@ code { background: var(--surface-2); color: var(--text-dark); padding: .1em .4em
 .cta-band .eyebrow { color: var(--accent); }
 
 /* page + detail --------------------------------------------------------- */
-.page-hero { padding: 4rem 0 2.4rem; background: var(--brand); border-bottom: 1px solid var(--hover); }
+.page-hero {
+  padding: 4rem 0 2.4rem;
+  border-bottom: 1px solid var(--hover);
+  background:
+    linear-gradient(95deg, rgba(6, 43, 79, .9) 0%, rgba(6, 43, 79, .74) 55%, rgba(6, 43, 79, .4) 100%),
+    url("../img/polar-hero-bg.jpg") center / cover no-repeat,
+    var(--brand);
+}
+.page-hero.service-bg-ice-road {
+  background-image: linear-gradient(95deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .38) 100%), url("../img/service-ice-road.svg");
+}
+.page-hero.service-bg-cold-chain {
+  background-image: linear-gradient(95deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .38) 100%), url("../img/service-cold-chain.svg");
+}
+.page-hero.service-bg-aerial-resupply {
+  background-image: linear-gradient(95deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .38) 100%), url("../img/service-aerial-resupply.svg");
+}
+.page-hero.service-bg-depot-warehousing {
+  background-image: linear-gradient(95deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .38) 100%), url("../img/service-depot-warehousing.svg");
+}
+.page-hero.service-bg-field-engineering {
+  background-image: linear-gradient(95deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .38) 100%), url("../img/service-field-engineering.svg");
+}
+.page-hero.service-bg-safety-compliance {
+  background-image: linear-gradient(95deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .72) 55%, rgba(6, 43, 79, .38) 100%), url("../img/service-safety-compliance.svg");
+}
+.theme-dark .services-section {
+  background:
+    linear-gradient(180deg, rgba(6, 43, 79, .92) 0%, rgba(6, 43, 79, .86) 100%),
+    url("../img/polar-hero-bg.jpg") center / cover no-repeat;
+}
 .page-hero h1 { margin-bottom: .6rem; }
 .hero-split { display: grid; grid-template-columns: 1fr 160px; gap: 2rem; align-items: center; }
 .hero-detail { padding-bottom: 2.6rem; }
@@ -390,12 +462,13 @@ code { background: var(--surface-2); color: var(--text-dark); padding: .1em .4em
 .theme-dark .mission-card h3 a:hover { color: var(--surface); }
 .theme-dark .section a:not(.btn):hover, .theme-dark .section-tint a:not(.btn):hover,
 .theme-dark .auth-card a:not(.btn):hover { color: var(--surface); }
+.theme-dark a.service-card:hover,
+.theme-dark .service-card:hover .card-link { color: #FFFFFF; }
 
 /* responsive ------------------------------------------------------------ */
 @media (max-width: 1020px) {
   .main-nav { display: none; }
   .header-actions { margin-left: auto; }
-  .hero-grid { grid-template-columns: 1fr; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-columns { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }

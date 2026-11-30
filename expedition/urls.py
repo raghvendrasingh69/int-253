@@ -38,6 +38,8 @@ urlpatterns = [
     # Cargo, crew and bases
     path('cargo/', views.cargo_list, name='cargo_list'),
     path('cargo/new/', views.cargo_create, name='cargo_create'),
+    path('cargo/<int:pk>/edit/', views.cargo_update, name='cargo_update'),
+    path('cargo/<int:pk>/delete/', views.cargo_delete, name='cargo_delete'),
     path('cargo/<int:pk>/', views.cargo_detail, name='cargo_detail'),
     path('crew/', views.personnel_list, name='personnel_list'),
     path('bases/', views.basecamp_list, name='basecamp_list'),

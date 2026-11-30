@@ -2,7 +2,7 @@
 {% block title %}Services | {{ site_name }}{% endblock %}
 
 {% block content %}
-<section class="page-hero">
+<section class="page-hero service-bg-hero">
   <div class="container">
     <span class="eyebrow">What we do</span>
     <h1>Polar logistics services</h1>
@@ -10,11 +10,11 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section services-section">
   <div class="container">
     <div class="grid grid-3 service-grid">
       {% for service in services %}
-        <a class="service-card" href="{{ service.get_absolute_url }}">
+        <a class="service-card service-bg-{{ service.slug }}" href="{{ service.get_absolute_url }}">
           <div class="service-icon icon-{{ service.icon }}"></div>
           {% if not service.is_featured %}<span class="badge badge-planning">Archive</span>{% endif %}
           <h3>{{ service.name }}</h3>

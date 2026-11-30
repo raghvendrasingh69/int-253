@@ -34,7 +34,7 @@
       <div class="fact"><span>Custodian</span><strong>{{ asset.assigned_to|default:"Unassigned" }}</strong></div>
       <div class="fact"><span>Purchase date</span><strong>{{ asset.purchase_date|default:"—" }}</strong></div>
       <div class="fact"><span>Book value</span><strong>${{ asset.value_usd|floatformat:2 }}</strong></div>
-      <div class="fact"><span>Base camp</span><strong><a href="{{ asset.base_camp.get_absolute_url }}">{{ asset.base_camp.code }}</a></strong></div>
+      <div class="fact"><span>Base camp</span><strong>{% if perms.expedition.view_basecamp %}<a href="{{ asset.base_camp.get_absolute_url }}">{{ asset.base_camp.code }}</a>{% else %}{{ asset.base_camp.code }}{% endif %}</strong></div>
       <div class="fact"><span>Category</span><strong>{{ asset.category.name }}</strong></div>
     </div>
     {% if asset.notes %}

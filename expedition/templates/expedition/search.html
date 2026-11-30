@@ -17,24 +17,32 @@
       {% if has_results %}
         <div class="grid grid-2">
           <div class="result-block">
+            {% if perms.expedition.view_expedition %}
             <h2>Expeditions</h2>
             <ul class="list-card">
               {% for item in results.expeditions %}<li><a href="{{ item.get_absolute_url }}">{{ item.name }}</a><span class="mono">{{ item.code }}</span></li>{% empty %}<li class="muted">None found.</li>{% endfor %}
             </ul>
+            {% endif %}
+            {% if perms.expedition.view_asset %}
             <h2>Assets</h2>
             <ul class="list-card">
               {% for item in results.assets %}<li><a href="{{ item.get_absolute_url }}">{{ item.name }}</a><span class="mono">{{ item.tag }}</span></li>{% empty %}<li class="muted">None found.</li>{% endfor %}
             </ul>
+            {% endif %}
           </div>
           <div class="result-block">
+            {% if perms.expedition.view_cargo %}
             <h2>Cargo</h2>
             <ul class="list-card">
               {% for item in results.cargo %}<li><a href="{{ item.get_absolute_url }}">{{ item.description }}</a><span class="mono">{{ item.reference }}</span></li>{% empty %}<li class="muted">None found.</li>{% endfor %}
             </ul>
+            {% endif %}
+            {% if perms.expedition.view_personnel %}
             <h2>Crew</h2>
             <ul class="list-card">
               {% for item in results.people %}<li><a href="{% url 'expedition:personnel_list' %}">{{ item.full_name }}</a><span>{{ item.get_role_display }}</span></li>{% empty %}<li class="muted">None found.</li>{% endfor %}
             </ul>
+            {% endif %}
           </div>
         </div>
       {% else %}

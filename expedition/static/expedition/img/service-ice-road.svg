@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ice Road Transport">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#041E38"/><stop offset="100%" stop-color="#1E486B"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#A8FB98" stop-opacity="0.45"/><stop offset="100%" stop-color="#A8FB98" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <path d="M0 290 L140 205 L260 250 L410 175 L570 245 L710 190 L800 230 L800 520 L0 520 Z" fill="#13395B"/>
+  <path d="M0 340 C220 315 440 355 800 320 L800 520 L0 520 Z" fill="#1D4B70"/>
+  <path d="M120 520 C310 440 500 400 760 350" fill="none" stroke="#062B4F" stroke-width="26" opacity="0.45"/>
+  <path d="M140 520 C325 442 510 402 760 350" fill="none" stroke="#A8FB98" stroke-width="3" stroke-dasharray="14 14" opacity="0.7"/>
+  <!-- Route markers -->
+  <g stroke="#E4DBD0" stroke-width="2.5" opacity="0.7">
+    <line x1="650" y1="340" x2="650" y2="372"/><line x1="510" y1="372" x2="510" y2="406"/>
+  </g>
+  <circle cx="650" cy="338" r="4" fill="#A8FB98"/><circle cx="510" cy="370" r="4" fill="#A8FB98"/>
+  <!-- Convoy vehicle -->
+  <g transform="translate(420 335)">
+    <polygon points="150,36 320,10 320,66 150,54" fill="url(#beam)"/>
+    <rect x="0" y="18" width="76" height="44" rx="7" fill="#0A3359" stroke="#E4DBD0" stroke-opacity="0.5"/>
+    <rect x="86" y="10" width="84" height="52" rx="8" fill="#062B4F" stroke="#E4DBD0" stroke-opacity="0.65"/>
+    <rect x="122" y="18" width="38" height="20" rx="3" fill="#A8FB98" opacity="0.85"/>
+    <rect x="-4" y="58" width="84" height="18" rx="9" fill="#03192F"/>
+    <rect x="82" y="58" width="92" height="18" rx="9" fill="#03192F"/>
+    <circle cx="118" cy="4" r="4" fill="#A8FB98"/>
+  </g>
+</svg>

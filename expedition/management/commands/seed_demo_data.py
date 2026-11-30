@@ -37,7 +37,7 @@ class Command(BaseCommand):
             'Dispatchers': ['add_cargo', 'change_cargo', 'view_cargo',
                             'view_expedition', 'view_asset'],
             'Logistics Managers': [p.codename for p in permissions],
-            'Field Crew': ['view_expedition', 'view_asset', 'view_cargo', 'view_basecamp'],
+            'Field Crew': ['view_basecamp', 'view_personnel'],
         }
         for name, codenames in groups.items():
             group, _ = Group.objects.get_or_create(name=name)

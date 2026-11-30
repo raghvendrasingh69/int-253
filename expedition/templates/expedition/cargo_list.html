@@ -15,23 +15,26 @@
       {{ form.q }}{{ form.status }}
       <button type="submit" class="btn btn-primary btn-small">Filter</button>
       <a href="{% url 'expedition:cargo_list' %}" class="btn btn-ghost btn-small">Reset</a>
-      {% if user.is_authenticated %}<a href="{% url 'expedition:cargo_create' %}" class="btn btn-outline btn-small ml-auto">+ Book cargo</a>{% endif %}
+      {% if perms.expedition.add_cargo %}<a href="{% url 'expedition:cargo_create' %}" class="btn btn-outline btn-small ml-auto">+ Book cargo</a>{% endif %}
     </form>
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Reference</th><th>Description</th><th>Mission</th><th>Route</th><th>Weight</th><th>ETA</th><th>Status</th></tr></thead>
+        <thead><tr><th>Reference</th><th>Description</th><th>Mission</th><th>Route</th><th>Weight</th><th>ETA</th><th>Status</th><th></th></tr></thead>
         <tbody>
           {% for item in cargo_list %}
             <tr>
               <td class="mono"><a href="{{ item.get_absolute_url }}">{{ item.reference }}</a></td>
               <td>{{ item.description }}</td>
-              <td><a href="{{ item.expedition.get_absolute_url }}">{{ item.expedition.code }}</a></td>
+              <td>{% if perms.expedition.view_expedition %}<a href="{{ item.expedition.get_absolute_url }}">{{ item.expedition.code }}</a>{% else %}{{ item.expedition.code }}{% endif %}</td>
               <td>{{ item.origin }} → {{ item.destination }}</td>
               <td>{{ item.weight_kg|floatformat:1 }} kg</td>
               <td>{{ item.eta|default:"—" }}</td>
               <td><span class="badge badge-{{ item.status|lower }}">{{ item.get_status_display }}</span></td>
+              <td class="row-actions">
+                {% if perms.expedition.change_cargo %}<a href="{% url 'expedition:cargo_update' item.pk %}">Edit</a>{% endif %}
+              </td>
             </tr>
-          {% empty %}<tr><td colspan="7" class="muted">No cargo found.</td></tr>{% endfor %}
+          {% empty %}<tr><td colspan="8" class="muted">No cargo found.</td></tr>{% endfor %}
         </tbody>
       </table>
     </div>

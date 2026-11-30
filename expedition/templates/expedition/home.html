@@ -5,7 +5,7 @@
 {% block content %}
 <!-- HERO -->
 <section class="hero">
-  <div class="container hero-grid">
+  <div class="container hero-inner">
     <div class="hero-copy">
       <span class="eyebrow">❄ Integrated polar supply chain</span>
       <h1>Logistics you can trust<br><em>at the edge of the world.</em></h1>
@@ -15,20 +15,21 @@
       </p>
       <div class="hero-actions">
         <a href="{% url 'expedition:service_list' %}" class="btn btn-primary">Explore our services →</a>
-        <a href="{% url 'expedition:asset_list' %}" class="btn btn-outline">Track an asset</a>
+        {% if perms.expedition.view_asset %}
+          <a href="{% url 'expedition:asset_list' %}" class="btn btn-outline">Track an asset</a>
+        {% elif perms.expedition.view_cargo %}
+          <a href="{% url 'expedition:cargo_list' %}" class="btn btn-outline">Cargo desk</a>
+        {% elif user.is_authenticated %}
+          <a href="{% url 'expedition:dashboard' %}" class="btn btn-outline">Control room</a>
+        {% else %}
+          <a href="{% url 'expedition:login' %}" class="btn btn-outline">Member login</a>
+        {% endif %}
       </div>
       <div class="hero-proof">
         <div><strong>{{ stats.active }}</strong><span>Active missions</span></div>
         <div><strong>{{ stats.assets }}</strong><span>Registered assets</span></div>
         <div><strong>{{ stats.people }}</strong><span>Field crew</span></div>
       </div>
-    </div>
-    <div class="hero-art">
-      <img src="{% static 'expedition/img/polar-scene.svg' %}" alt="Polar convoy crossing an ice shelf">
-      {% if main_base %}
-        <div class="art-chip"><span class="pulse"></span> Hub online: <strong>{{ main_base.code }}</strong></div>
-      {% endif %}
-      <div class="art-coords">78°55′N · 11°56′E</div>
     </div>
   </div>
 </section>
@@ -71,7 +72,7 @@
 </section>
 
 <!-- SERVICES -->
-<section class="section section-tint">
+<section class="section section-tint services-section">
   <div class="container">
     <div class="section-head split">
       <div>
@@ -82,7 +83,7 @@
     </div>
     <div class="grid grid-3 service-grid">
       {% for service in services %}
-        <a class="service-card" href="{{ service.get_absolute_url }}">
+        <a class="service-card service-bg-{{ service.slug }}" href="{{ service.get_absolute_url }}">
           <div class="service-icon icon-{{ service.icon }}"></div>
           <h3>{{ service.name }}</h3>
           <p>{{ service.tagline }}</p>
@@ -97,6 +98,7 @@
 </section>
 
 <!-- MISSIONS -->
+{% if perms.expedition.view_expedition %}
 <section class="section">
   <div class="container">
     <div class="section-head split">
@@ -126,6 +128,21 @@
     </div>
   </div>
 </section>
+{% elif not user.is_authenticated %}
+<section class="section">
+  <div class="container">
+    <div class="callout">
+      <span class="eyebrow">Operations portal</span>
+      <h2>Sign in to access live mission records</h2>
+      <p>Expeditions, the asset register, cargo dispatch, base camps and crew rosters are restricted to authenticated NORTHSTAR members.</p>
+      <div class="hero-actions">
+        <a href="{% url 'expedition:login' %}" class="btn btn-primary">Log in →</a>
+        <a href="{% url 'expedition:register' %}" class="btn btn-outline">Create an account</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 
 <!-- LAND / SEA / AIR -->
 <section class="section section-tint">
@@ -168,6 +185,7 @@
 </section>
 
 <!-- ASSET REGISTER PREVIEW -->
+{% if perms.expedition.view_asset %}
 <section class="section">
   <div class="container">
     <div class="section-head split">
@@ -198,6 +216,7 @@
     </div>
   </div>
 </section>
+{% endif %}
 
 <!-- TESTIMONIALS -->
 <section class="section section-tint">

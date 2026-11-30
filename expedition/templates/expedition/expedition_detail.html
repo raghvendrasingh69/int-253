@@ -30,7 +30,7 @@
     <div class="grid grid-4 fact-grid">
       <div class="fact"><span>Code</span><strong class="mono">{{ expedition.code }}</strong></div>
       <div class="fact"><span>Destination</span><strong>{{ expedition.destination }}</strong></div>
-      <div class="fact"><span>Base camp</span><strong><a href="{{ expedition.base_camp.get_absolute_url }}">{{ expedition.base_camp.code }}</a></strong></div>
+      <div class="fact"><span>Base camp</span><strong>{% if perms.expedition.view_basecamp %}<a href="{{ expedition.base_camp.get_absolute_url }}">{{ expedition.base_camp.code }}</a>{% else %}{{ expedition.base_camp.code }}{% endif %}</strong></div>
       <div class="fact"><span>Leader</span><strong>{{ expedition.leader|default:"Unassigned" }}</strong></div>
       <div class="fact"><span>Start</span><strong>{{ expedition.start_date }}</strong></div>
       <div class="fact"><span>End</span><strong>{{ expedition.end_date }}</strong></div>
