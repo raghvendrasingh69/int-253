@@ -8,7 +8,9 @@ field notes and footer) re-themed for polar expedition operations.
 No REST framework, no JavaScript framework, no external CSS library — just Django,
 Python, HTML/CSS and the Django Template Language.
 
----
+
+
+----------------------------------------------------------------*-----------------
 
 ## 1. Quick start
 

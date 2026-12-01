@@ -34,9 +34,7 @@ from .models import Asset, BaseCamp, Cargo, Expedition, Personnel, Service
 logger = logging.getLogger(__name__)
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+
 def paginate(request, queryset, per_page=8):
     """Return the Page object requested by ?page= (ORM + request.GET)."""
     page_number = request.GET.get('page')
@@ -50,9 +48,6 @@ def count_visit(request):
     return request.session['visits']
 
 
-# ---------------------------------------------------------------------------
-# Public pages
-# ---------------------------------------------------------------------------
 def home(request):
     """Landing page whose layout follows the reference logistics site."""
     visits = count_visit(request)
@@ -74,7 +69,7 @@ def home(request):
         'visits': visits,
     }
     response = render(request, 'expedition/home.html', context)
-    # Unit VI: a cookie lives in the browser; a session lives on the server.
+
     if 'polar_visits' not in request.COOKIES:
         response.set_cookie('polar_visits', str(visits), max_age=60 * 60 * 24 * 30,
                             httponly=True, samesite='Lax')
@@ -99,9 +94,7 @@ def service_detail(request, slug):
     return render(request, 'expedition/service_detail.html', {'service': service})
 
 
-# ---------------------------------------------------------------------------
-# Expeditions
-# ---------------------------------------------------------------------------
+
 @login_required
 @permission_required('expedition.view_expedition', raise_exception=True)
 def expedition_list(request):
@@ -180,9 +173,8 @@ def expedition_delete(request, pk):
     return redirect('expedition:expedition_list')
 
 
-# ---------------------------------------------------------------------------
-# Assets
-# ---------------------------------------------------------------------------
+
+
 @login_required
 @permission_required('expedition.view_asset', raise_exception=True)
 def asset_list(request):
@@ -261,9 +253,7 @@ def asset_delete(request, pk):
     return redirect('expedition:asset_list')
 
 
-# ---------------------------------------------------------------------------
-# Cargo, people and bases
-# ---------------------------------------------------------------------------
+
 @login_required
 @permission_required('expedition.view_cargo', raise_exception=True)
 def cargo_list(request):
@@ -372,9 +362,7 @@ def basecamp_detail(request, pk):
     })
 
 
-# ---------------------------------------------------------------------------
-# Search, contact and dashboard
-# ---------------------------------------------------------------------------
+
 @login_required
 def global_search(request):
     can_search_expeditions = request.user.has_perm('expedition.view_expedition')
@@ -441,9 +429,7 @@ def dashboard(request):
     })
 
 
-# ---------------------------------------------------------------------------
-# Unit VI: users, login, logout, registration and cookies
-# ---------------------------------------------------------------------------
+
 def login_view(request):
     if request.user.is_authenticated:
         return redirect('expedition:dashboard')
@@ -503,9 +489,7 @@ def set_theme(request):
     return response
 
 
-# ---------------------------------------------------------------------------
-# Unit II: error handling (wired in polar_expedition/urls.py)
-# ---------------------------------------------------------------------------
+
 def error_404(request, exception):
     return render(request, 'expedition/404.html', status=404)
 

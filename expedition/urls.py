@@ -15,11 +15,11 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('health/', views.health_check, name='health_check'),
 
-    # Services
+
     path('services/', views.service_list, name='service_list'),
     path('services/<slug:slug>/', views.service_detail, name='service_detail'),
 
-    # Expeditions
+
     path('expeditions/', views.expedition_list, name='expedition_list'),
     path('expeditions/new/', views.expedition_create, name='expedition_create'),
     path('expeditions/<int:pk>/edit/', views.expedition_update, name='expedition_update'),
@@ -28,14 +28,14 @@ urlpatterns = [
     # The same view, reachable through a regular expression instead of a converter.
     re_path(r'^expeditions/(?P<pk>\d+)/$', views.expedition_detail, name='expedition_detail_regex'),
 
-    # Assets
+
     path('assets/', views.asset_list, name='asset_list'),
     path('assets/new/', views.asset_create, name='asset_create'),
     path('assets/<int:pk>/edit/', views.asset_update, name='asset_update'),
     path('assets/<int:pk>/delete/', views.asset_delete, name='asset_delete'),
     path('assets/<int:pk>/', views.asset_detail, name='asset_detail'),
 
-    # Cargo, crew and bases
+
     path('cargo/', views.cargo_list, name='cargo_list'),
     path('cargo/new/', views.cargo_create, name='cargo_create'),
     path('cargo/<int:pk>/edit/', views.cargo_update, name='cargo_update'),
